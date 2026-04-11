@@ -9,6 +9,10 @@ Drum-scroll columns — no native dependencies, no `@elberpg/ex-modal` required.
 
 ## Preview
 
+| Default — Date | Default — Time |
+|:-:|:-:|
+| ![Default date picker](./screenshots/date-picker-default.png) | ![Default time picker](./screenshots/time-picker-default.png) |
+
 Fully themeable via global style objects — no props required.
 
 | Dark ☕ — Date | Dark ☕ — Time | Square ⬛ — Date | Square ⬛ — Time |

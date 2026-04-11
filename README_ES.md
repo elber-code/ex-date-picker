@@ -9,6 +9,10 @@ Columnas de scroll tipo drum — sin dependencias nativas, sin necesidad de `@el
 
 ## Vista previa
 
+| Default — Fecha | Default — Hora |
+|:-:|:-:|
+| ![Default date picker](./screenshots/date-picker-default.png) | ![Default time picker](./screenshots/time-picker-default.png) |
+
 Totalmente personalizable con objetos de estilos globales — sin props adicionales.
 
 | Dark ☕ — Fecha | Dark ☕ — Hora | Square ⬛ — Fecha | Square ⬛ — Hora |
