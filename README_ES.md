@@ -5,6 +5,18 @@ Columnas de scroll tipo drum — sin dependencias nativas, sin necesidad de `@el
 
 > **English docs:** [README.md](./README.md)
 
+---
+
+## Vista previa
+
+Totalmente personalizable con objetos de estilos globales — sin props adicionales.
+
+| Dark ☕ — Fecha | Dark ☕ — Hora | Square ⬛ — Fecha | Square ⬛ — Hora |
+|:-:|:-:|:-:|:-:|
+| ![Dark date picker](./screenshots/theme-dark-date.png) | ![Dark time picker](./screenshots/theme-dark-time.png) | ![Square date picker](./screenshots/theme-square-date.png) | ![Square time picker](./screenshots/theme-square-time.png) |
+
+---
+
 ## Instalación
 
 ```bash

@@ -5,6 +5,18 @@ Drum-scroll columns — no native dependencies, no `@elberpg/ex-modal` required.
 
 > **Spanish docs:** [README_ES.md](./README_ES.md)
 
+---
+
+## Preview
+
+Fully themeable via global style objects — no props required.
+
+| Dark ☕ — Date | Dark ☕ — Time | Square ⬛ — Date | Square ⬛ — Time |
+|:-:|:-:|:-:|:-:|
+| ![Dark date picker](./screenshots/theme-dark-date.png) | ![Dark time picker](./screenshots/theme-dark-time.png) | ![Square date picker](./screenshots/theme-square-date.png) | ![Square time picker](./screenshots/theme-square-time.png) |
+
+---
+
 ## Installation
 
 ```bash
