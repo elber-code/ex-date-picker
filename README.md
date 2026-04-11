@@ -3,6 +3,10 @@
 Composable date and time pickers for React Native / Expo.  
 Drum-scroll columns — no native dependencies, no `@elberpg/ex-modal` required.
 
+[![npm version](https://img.shields.io/npm/v/@elberpg/ex-date-picker.svg)](https://www.npmjs.com/package/@elberpg/ex-date-picker)
+[![license](https://img.shields.io/npm/l/@elberpg/ex-date-picker.svg)](./LICENSE)
+[![platform](https://img.shields.io/badge/platform-React%20Native%20%7C%20Expo-blue.svg)](https://reactnative.dev)
+
 > **Spanish docs:** [README_ES.md](./README_ES.md)
 
 ---
