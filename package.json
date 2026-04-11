@@ -20,6 +20,14 @@
   "keywords": ["react-native", "expo", "date-picker", "time-picker", "scroll-picker"],
   "author": "elberpg",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/elber-code/ex-date-picker.git"
+  },
+  "homepage": "https://github.com/elber-code/ex-date-picker#readme",
+  "bugs": {
+    "url": "https://github.com/elber-code/ex-date-picker/issues"
+  },
   "peerDependencies": {
     "react": "*",
     "react-native": "*"
