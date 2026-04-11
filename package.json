@@ -1,6 +1,6 @@
 {
   "name": "@elberpg/ex-date-picker",
-  "version": "2.0.0",
+  "version": "2.0.2",
   "description": "Composable scroll-based date & time picker with modal shells for React Native / Expo",
   "main": "./src/index.ts",
   "module": "./src/index.ts",
@@ -12,12 +12,21 @@
       "types": "./src/index.ts"
     }
   },
-  "files": ["lib/", "src/"],
+  "files": [
+    "lib/",
+    "src/"
+  ],
   "scripts": {
     "build": "tsup",
     "typecheck": "tsc --noEmit"
   },
-  "keywords": ["react-native", "expo", "date-picker", "time-picker", "scroll-picker"],
+  "keywords": [
+    "react-native",
+    "expo",
+    "date-picker",
+    "time-picker",
+    "scroll-picker"
+  ],
   "author": "elberpg",
   "license": "MIT",
   "repository": {
