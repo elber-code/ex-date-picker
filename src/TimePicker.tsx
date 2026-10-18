@@ -1,4 +1,4 @@
-import React, { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { ScrollPickerVertical } from './ScrollPickerVertical';
 import { ExDatePicker } from './theme';
@@ -30,14 +30,23 @@ export function TimePicker({
 
   const update = useCallback((patch: Partial<TimeValue>) => {
     const next = { ...selectedRef.current, ...patch };
+    selectedRef.current = next;
     setSelected(next);
     onChangeRef.current?.(next);
   }, []);
 
-  const hourEnd = use12h ? 11 : 23;
+  const hourEnd = use12h ? 12 : 23;
   const hourStart = use12h ? 1 : 0;
   const amPmLabels = useMemo(() => ['AM', 'PM'], []);
   const [amPm, setAmPm] = useState<0 | 1>(selected.hours >= 12 ? 1 : 0);
+  useEffect(() => {
+    if (value === undefined) return;
+    const next = toTimeValue(value);
+    selectedRef.current = next;
+    setSelected(next);
+    setAmPm(next.hours >= 12 ? 1 : 0);
+  }, [value instanceof Date ? value.getTime() : value?.hours, value instanceof Date ? undefined : value?.minutes]);
+
   const displayHour = use12h ? ((selected.hours % 12) || 12) : selected.hours;
 
   const handleHourChange = (h: number) => {

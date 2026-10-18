@@ -1,4 +1,4 @@
-import React, { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { ScrollPickerVertical } from './ScrollPickerVertical';
 import { ExDatePicker } from './theme';
@@ -27,10 +27,19 @@ export function DatePicker({
   const resolvedMinYear = minYear ?? currentYear - 100;
   const resolvedMaxYear = maxYear ?? currentYear + 10;
 
+  function normalizeDate(next: DatePickerValue): DatePickerValue {
+    const year = Math.max(resolvedMinYear, Math.min(next.year, resolvedMaxYear));
+    const month = Math.max(0, Math.min(next.month, 11));
+    return { year, month, day: Math.max(1, Math.min(next.day, daysInMonth(month, year))) };
+  }
+  if (resolvedMinYear > resolvedMaxYear) {
+    throw new RangeError('DatePicker: minYear must not exceed maxYear');
+  }
+
   const parseInitial = (): DatePickerValue => {
-    if (!value) return today();
-    if (value instanceof Date) return fromDate(value);
-    return value;
+    if (!value) return normalizeDate(today());
+    if (value instanceof Date) return normalizeDate(fromDate(value));
+    return normalizeDate(value);
   };
 
   const [selected, setSelected] = useState<DatePickerValue>(parseInitial);
@@ -39,6 +48,14 @@ export function DatePicker({
   const onChangeRef = useRef(onChange);
   useLayoutEffect(() => { onChangeRef.current = onChange; });
 
+  useEffect(() => {
+    const next = value === undefined ? normalizeDate(selectedRef.current) : parseInitial();
+    selectedRef.current = next;
+    setSelected(next);
+  }, [value instanceof Date ? value.getTime() : value?.day,
+    value instanceof Date ? undefined : value?.month,
+    value instanceof Date ? undefined : value?.year, resolvedMinYear, resolvedMaxYear]);
+
   const monthNames = useMemo(() => getMonthNames(locale), [locale]);
   const maxDay = daysInMonth(selected.month, selected.year);
 
@@ -46,6 +63,7 @@ export function DatePicker({
     const next = { ...selectedRef.current, ...patch };
     const max = daysInMonth(next.month, next.year);
     if (next.day > max) next.day = max;
+    selectedRef.current = next;
     setSelected(next);
     onChangeRef.current?.(toDate(next));
   }, []);
