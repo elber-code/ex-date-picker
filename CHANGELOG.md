@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.4
+
+- iOS: the native modal now allows landscape, so it no longer rotates a landscape app to portrait.
+- Android: the back button now closes the overlay instead of leaving the screen.
+- Checked on Android (foldable emulator) and iOS simulator with Expo 58.
+
 ## 2.0.3
 
 - The 12-hour picker includes 12; external date/time values are synchronized, year limits and leap days are respected, scroll ranges refresh, and interrupted overlay closes are cancelled.

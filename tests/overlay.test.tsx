@@ -1,5 +1,5 @@
 import React from 'react';
-import { Animated, Text } from 'react-native';
+import { Animated, BackHandler, Text } from 'react-native';
 import { act, fireEvent, render } from '@testing-library/react-native';
 import { DatePickerModalOverlay } from '../src/DatePickerModalOverlay';
 
@@ -27,4 +27,19 @@ test('reabrir cancela la animación anterior sin desmontar el contenido', async 
   await act(() => close?.({finished:false}));
   expect(view.getByText('Contenido')).toBeTruthy();
   expect(stop).toHaveBeenCalled();
+});
+
+test('el botón Atrás de Android cierra solo cuando está visible', async () => {
+  // Jest corre como iOS, donde BackHandler no hace nada: se captura el listener
+  let handler: (() => boolean) | undefined;
+  jest.spyOn(BackHandler,'addEventListener').mockImplementation((_event: any, listener: any) => {
+    handler=listener;
+    return { remove: () => { handler=undefined; } } as any;
+  });
+  const onClose=jest.fn();
+  const view=await render(<DatePickerModalOverlay visible onClose={onClose} onConfirm={jest.fn()}><Text>Contenido</Text></DatePickerModalOverlay>);
+  await act(() => { expect(handler?.()).toBe(true); });
+  expect(onClose).toHaveBeenCalledTimes(1);
+  await view.rerender(<DatePickerModalOverlay visible={false} onClose={onClose} onConfirm={jest.fn()}><Text>Contenido</Text></DatePickerModalOverlay>);
+  expect(handler).toBeUndefined();
 });

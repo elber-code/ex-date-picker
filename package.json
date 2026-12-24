@@ -1,6 +1,6 @@
 {
   "name": "@elberpg/ex-date-picker",
-  "version": "2.0.3",
+  "version": "2.0.4",
   "description": "Composable scroll-based date & time picker with modal shells for React Native / Expo",
   "main": "./lib/index.cjs",
   "module": "./lib/index.mjs",
